@@ -320,8 +320,7 @@
       : '';
     syncSplitUi();
     renderPhoto();
-    sheet.showModal();
-    if (!m) setTimeout(() => f.total.focus(), 50);
+    openSheet(sheet);
   }
 
   const payerVal = () => sheet.querySelector('input[name=payer]:checked').value;
@@ -629,7 +628,7 @@
 
   function showPhoto(src) {
     $('photoImg').src = src;
-    $('photoView').showModal();
+    openSheet($('photoView'));
   }
 
   // ---------- settle ----------
@@ -645,7 +644,7 @@
     $('settleNote').textContent = 'This closes ' + n + (n === 1 ? ' meal' : ' meals') +
       ', deletes their receipt photos, and emails you both. Do it once the money has been sent.';
     $('settleError').textContent = '';
-    settleSheet.showModal();
+    openSheet(settleSheet);
   }
 
   $('settleGo').addEventListener('click', async () => {
@@ -666,6 +665,22 @@
   });
 
   // ---------- shared bits ----------
+  // iPhone Safari scrolls the page behind an open sheet. Pin the page in place while any sheet is open.
+  let pinnedY = 0;
+  function openSheet(d) {
+    if (!document.querySelector('dialog[open]')) {
+      pinnedY = window.scrollY;
+      Object.assign(document.body.style, { position: 'fixed', top: -pinnedY + 'px', left: '0', right: '0' });
+    }
+    d.showModal();
+    d.scrollTop = 0; // always start at the top, so the title and Cancel are visible
+  }
+  document.querySelectorAll('dialog').forEach((d) => d.addEventListener('close', () => {
+    if (document.querySelector('dialog[open]')) return;
+    Object.assign(document.body.style, { position: '', top: '', left: '', right: '' });
+    window.scrollTo(0, pinnedY);
+  }));
+
   document.querySelectorAll('[data-close]').forEach((b) =>
     b.addEventListener('click', () => b.closest('dialog').close()));
   // Tap anywhere closes the photo viewer. (Not the meal form: a stray tap would lose what you typed.)
