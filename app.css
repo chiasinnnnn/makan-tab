@@ -209,10 +209,10 @@ dialog::backdrop { background: rgba(21,32,28,.45); }
 .l-price { display: flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 600; }
 .l-price input { text-align: right; font-variant-numeric: tabular-nums; }
 .l-del { background: none; border: 0; font-size: 24px; line-height: 1; color: var(--muted); padding: 4px; }
-.who { grid-column: 1 / -1; display: flex; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; }
-.who button { flex: 1; background: #fff; border: 0; padding: 7px 4px; font-weight: 600; font-size: 14px; }
-.who button + button { border-left: 2px solid var(--ink); }
-.who button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.line .who { grid-column: 1 / -1; display: flex; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; }
+.line .who button { flex: 1; background: #fff; border: 0; padding: 7px 4px; font-weight: 600; font-size: 14px; }
+.line .who button + button { border-left: 2px solid var(--ink); }
+.line .who button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .add-line { display: block; width: 100%; margin-top: 10px; background: none; border: 2px dashed #A9B8B1; border-radius: 10px; padding: 10px; font-weight: 600; }
 .taxes { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; }
 .tax { display: flex; align-items: center; gap: 8px; font-weight: 600; }
