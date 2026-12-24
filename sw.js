@@ -1,5 +1,5 @@
 // Lets the app open with no signal. Always tries the network first so updates show up straight away.
-const CACHE = 'makan-tab-v3';
+const CACHE = 'makan-tab-v4';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'config.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
