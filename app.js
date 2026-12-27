@@ -642,7 +642,7 @@
       : net < 0 ? 'You pay ' + other + ' ' + rm(-net) + '.'
       : 'You’re all square.';
     $('settleNote').textContent = 'This closes ' + n + (n === 1 ? ' meal' : ' meals') +
-      ', deletes their receipt photos, and emails you both. Do it once the money has been sent.';
+      ' and deletes their receipt photos. Do it once the money has been sent.';
     $('settleError').textContent = '';
     openSheet(settleSheet);
   }
@@ -655,7 +655,7 @@
       older = null;
       settleSheet.close();
       render();
-      toast('Settled. You both got an email.');
+      toast('Settled. Balance is back to RM0.');
     } catch (x) {
       if (!(x instanceof NetError)) { refresh(); }
       $('settleError').textContent = x instanceof NetError ? 'No connection. Try again when you have signal.' : x.message;
